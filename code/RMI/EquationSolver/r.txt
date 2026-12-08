@@ -1,0 +1,15 @@
+Connected files: rmiregistry <-> serverEqSolve <-> clientEqSolve (port 1099, service: hello)
+Run via CMD (Java 8, 3 terminals):
+
+Note: In each new CMD window, if Java 8 is not in system PATH, run:
+  set path=C:\Program Files\Java\jdk1.8.0_xxx\bin;%path%
+
+1. Open 3 CMD windows in: c:\Users\Chirag\Desktop\CC\code
+   (If inside RMI\EquationSolver, run: cd ..\..)
+2. Terminal 1 - Compile and start RMI Registry (leave running):
+   javac RMI\EquationSolver\*.java
+   rmiregistry
+3. Terminal 2 - Start Server (leave running):
+   java RMI.EquationSolver.serverEqSolve
+4. Terminal 3 - Run Client:
+   java RMI.EquationSolver.clientEqSolve

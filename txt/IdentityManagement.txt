@@ -1,0 +1,103 @@
+Step 1 — Open AWS IAM
+1. Open AWS IAM Console.
+2. Make sure you're in the same AWS account where you created EC2.
+3. From the left sidebar, select User groups.
+3. Step 2 — Create two user groups
+We will create two groups.
+Group 1: S3-Admin
+Full S3 access
+- Can view files.
+- Can upload files.
+- Can delete files.
+
+
+Group 2: S3-Student
+Read-only access
+- Can view files.
+- Can download files.
+- Cannot upload or delete files.
+
+
+Follow these steps:
+1. Click User groups → Create group.
+2. Enter group name: S3-Admin.
+3. Under Permissions policies, search for AmazonS3FullAccess.
+4. Select it and click Create group.
+5. Repeat the process for another group:
+   - Group name: S3-Student
+   - Policy: AmazonS3ReadOnlyAccess
+AWS provides these managed policies. For this isolated demonstration, they make permission differences easy to show. They are broader than production least-privilege policies.
+
+AWS reference: Create IAM groups.
+4. Step 3 — Create two IAM users
+Now we will create two different accounts.
+1. In IAM, click Users.
+2. Click Create user.
+3. Enter username: AdminUser.
+4. Enable AWS Management Console access if offered.
+5. Set a console password.
+6. Add the user to the S3-Admin group.
+7. Create the user.
+Repeat the same process:
+- Username: StudentUser
+- Group: S3-Student
+
+
+
+
+
+
+
+
+adamtheautomator.com
+
+
+You should now have:
+Username	Group	Permissions
+AdminUser	S3-Admin	S3 full access
+StudentUser	S3-Student	S3 read only
+
+AWS reference: Create an IAM user.
+5. Step 4 — Create an S3 bucket for demonstration
+We need a cloud resource to test permissions.
+1. Open AWS S3 Console.
+2. Click Create bucket.
+3. Enter a globally unique name, for example:
+identity-management-demo-2026-xyz
+4. Keep the default settings, including Block Public Access.
+5. Click Create bucket.
+6. Open the bucket and upload a sample text file, such as student-record.txt.
+
+
+
+
+
+
+
+
+guide.sst.dev
+
+
+Now we have a cloud resource that both users can access with different permissions.
+6. Step 5 — Test both users (most important demonstration)
+Now comes the actual demonstration.
+A. Login as AdminUser
+1. Open an Incognito window in Chrome.
+2. Open your AWS account's IAM user sign-in URL.
+3. Login using AdminUser credentials.
+4. Open S3.
+5. Open your demo bucket.
+6. Try uploading another file.
+Expected result: Upload successful
+B. Login as StudentUser
+1. Open another Incognito window.
+2. Login using StudentUser credentials.
+3. Open S3.
+4. Open the same bucket.
+5. Try viewing the uploaded file.
+6. Now try uploading another file or deleting an existing file.
+Expected result: Read access allowed
+Expected result: Upload/delete denied
+You should see an Access Denied error when the student tries an unauthorized operation.
+
+This is your main demonstration of Authentication and Authorization.

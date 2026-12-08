@@ -1,0 +1,26 @@
+CREATE TABLE Book (
+    Book_id INT PRIMARY KEY,
+    Book_name VARCHAR(100),
+    Book_author VARCHAR(100)
+);
+
+INSERT INTO Book VALUES
+(1, 'Java Programming', 'Herbert Schildt'),
+(2, 'Database Management System', 'Raghu Ramakrishnan'),
+(3, 'Computer Networks', 'Andrew S. Tanenbaum'),
+(4, 'Operating System', 'Galvin');
+INSERT INTO Book (Book_id, Book_name, Book_author)
+VALUES (5, 'Artificial Intelligence', 'Aditi');
+
+SELECT * FROM Book;
+
+
+//Using MySQL/postgres create Library database.  Create table Book (Book_id,  Book_name, Book_author) and retrieve 
+the Book information from Library database using Remote Object Communication concept.
+
+
+Step 1:- Create table in pgAdmin.
+Eclipse
+Step2 :- Right Click On Your Project NameBuild Path  Configure Build Path
+Step 3:- LibrariesClasspathAdd Extrenal Jars
+Step 4:- Add postgresql jar file.

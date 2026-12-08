@@ -1,0 +1,10 @@
+Connected files: RPCServerCalc <-> RPCClientCalc (UDP ports 1200 / 1300)
+Run via CMD (2 terminals):
+
+1. Open 2 CMD windows in: c:\Users\Chirag\Desktop\CC\code\RPC\RPCCalculatorDatagram
+2. Terminal 1 - Compile and start Server:
+   javac *.java
+   java RPCServerCalc
+3. Terminal 2 - Run Client:
+   java RPCClientCalc
+4. Enter e.g. "add 3 4", "sub 3 4", "mul 3 4", "div 10 2" (or "q" to stop server).

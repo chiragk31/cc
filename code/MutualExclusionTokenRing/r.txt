@@ -1,0 +1,14 @@
+Connected files: TokenServer -> TokenClient2 <-> TokenClient1
+Run via CMD (3 terminals):
+
+1. Open 3 CMD windows in: c:\Users\Chirag\Desktop\CC\code
+   (If inside MutualExclusionTokenRing, run: cd ..)
+2. Compile (in Terminal 1):
+   javac MutualExclusionTokenRing\*.java
+3. Terminal 1 - Start Server (port 1000):
+   java MutualExclusionTokenRing.TokenServer
+4. Terminal 2 - Start Client 2 (port 200):
+   java MutualExclusionTokenRing.TokenClient2
+5. Terminal 3 - Start Client 1 (port 100, holds token initially):
+   java MutualExclusionTokenRing.TokenClient1
+6. In the client holding the token, type "yes" to send data to server or "no" to pass the token.

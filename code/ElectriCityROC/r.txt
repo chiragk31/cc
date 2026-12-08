@@ -1,0 +1,22 @@
+Connected files: BillServer <-> BillClient (via RMI port 2100 + PostgreSQL)
+Run via Eclipse:
+
+1. PostgreSQL (pgAdmin):
+   - Create database: electric_bill
+     (Uses user: postgres, password: password, port: 5432 in BillImplementation.java)
+   - Run SQL:
+     CREATE TABLE bill (
+         consumer_name VARCHAR(100),
+         bill_due_date DATE,
+         bill_amount INTEGER
+     );
+     INSERT INTO bill (consumer_name, bill_due_date, bill_amount) VALUES
+     ('Aditi', '2026-08-25', 1200),
+     ('Gaytri', '2026-08-28', 850),
+     ('Sejal', '2026-09-01', 1500),
+     ('Sakshi', '2026-09-05', 950);
+
+2. Eclipse:
+   - Right-click Project -> Build Path -> Configure Build Path -> Libraries -> Classpath -> Add External JARs -> Add postgresql-*.jar
+   - Run BillServer.java (Run As -> Java Application) and keep it running.
+   - Run BillClient.java (Run As -> Java Application).

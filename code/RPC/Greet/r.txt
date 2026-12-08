@@ -1,0 +1,11 @@
+Connected files: RPCServerMorning <-> RPCClientMorning (UDP port 2222)
+Run via CMD (2 terminals):
+
+1. Open 2 CMD windows in: c:\Users\Chirag\Desktop\CC\code
+   (If inside RPC\Greet, run: cd ..\..)
+2. Terminal 1 - Compile and start Server:
+   javac RPC\Greet\*.java
+   java RPC.Greet.RPCServerMorning
+3. Terminal 2 - Run Client:
+   java RPC.Greet.RPCClientMorning
+4. Enter your name (or "q" to stop the server).

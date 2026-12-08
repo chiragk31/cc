@@ -1,0 +1,21 @@
+Using MySQL create the Elecrtic_Bill  database. Create table Bill (consumer_name, bill_due_date,  bill_amount) and retrieve the Bill information from the Elecrtic_Bill  database using Remote Object Communication concept.
+
+Step 1 :- Create a table bill in pgAdmin. 
+CREATE TABLE bill (
+    consumer_name VARCHAR(100),
+    bill_due_date DATE,
+    bill_amount INTEGER
+);
+
+INSERT INTO bill (consumer_name, bill_due_date, bill_amount)
+VALUES
+('Aditi', '2026-08-25', 1200),
+('Gaytri', '2026-08-28', 850),
+('Sejal', '2026-09-01', 1500),
+('Sakshi', '2026-09-05', 950);
+
+SELECT * FROM bill;
+
+Step2 :- Right Click On Your Project NameBuild Path  Configure Build Path
+Step 3:- LibrariesClasspathAdd Extrenal Jars
+Step 4:- Add postgresql jar file.

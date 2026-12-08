@@ -1,0 +1,125 @@
+
+package ElectionAlgo;
+
+public class ElectionAlgorithm {
+
+    class Process {
+        int id;
+        boolean active;
+
+        Process(int id) {
+            this.id = id;
+            this.active = true;
+        }
+    }
+
+    int totalProcess;
+    Process[] process;
+
+    public void initialize() {
+
+        System.out.println("No of processes: 5");
+
+        totalProcess = 5;
+        process = new Process[totalProcess];
+
+        int i = 0;
+
+        while (i < totalProcess) {
+            process[i] = new Process(i);
+            i++;
+        }
+    }
+
+    public void election() {
+
+        // Process with highest ID fails
+        int failed = findMaximum();
+
+        System.out.println("Process no " + process[failed].id + " fails");
+
+        process[failed].active = false;
+
+        // Election initiated by process 2
+        int initiatedProcess = 2;
+
+        System.out.println("Election initiated by " + initiatedProcess);
+
+        // Election message circulation
+        int candidate = initiatedProcess;
+        int current = (initiatedProcess + 1) % totalProcess;
+
+        while (current != initiatedProcess) {
+
+            if (process[current].active) {
+
+                System.out.println(
+                    "Process " + candidate +
+                    " passes Election(" + candidate +
+                    ") to " + current
+                );
+
+                if (process[current].id > candidate) {
+                    candidate = process[current].id;
+                }
+            }
+
+            current = (current + 1) % totalProcess;
+        }
+
+        // Declare coordinator
+        int coordinator = candidate;
+
+        System.out.println(
+            "Process " + coordinator + " becomes coordinator"
+        );
+
+        // Coordinator message circulation
+        current = (coordinator + 1) % totalProcess;
+
+        while (current != coordinator) {
+
+            if (process[current].active) {
+
+                System.out.println(
+                    "Process " + coordinator +
+                    " passes Coordinator(" + coordinator +
+                    ") message to process " + current
+                );
+            }
+
+            current = (current + 1) % totalProcess;
+        }
+
+        System.out.println("End of Election");
+    }
+
+    public int findMaximum() {
+
+        int index = -1;
+        int maxId = -1;
+
+        int i = 0;
+
+        while (i < process.length) {
+
+            if (process[i].active && process[i].id > maxId) {
+                maxId = process[i].id;
+                index = i;
+            }
+
+            i++;
+        }
+
+        return index;
+    }
+
+    public static void main(String[] args) {
+
+        ElectionAlgorithm object = new ElectionAlgorithm();
+
+        object.initialize();
+
+        object.election();
+    }
+}

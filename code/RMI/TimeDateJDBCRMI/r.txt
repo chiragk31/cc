@@ -1,0 +1,13 @@
+Connected files: RMIServer <-> RMIClient (self-hosted registry on port 2000; no rmiregistry or database needed)
+Run via CMD (Java 8, 2 terminals):
+
+Note: In each new CMD window, if Java 8 is not in system PATH, run:
+  set path=C:\Program Files\Java\jdk1.8.0_xxx\bin;%path%
+
+1. Open 2 CMD windows in: c:\Users\Chirag\Desktop\CC\code
+   (If inside RMI\TimeDateJDBCRMI, run: cd ..\..)
+2. Terminal 1 - Compile and start Server (starts registry on port 2000):
+   javac RMI\TimeDateJDBCRMI\*.java
+   java RMI.TimeDateJDBCRMI.RMIServer
+3. Terminal 2 - Run Client:
+   java RMI.TimeDateJDBCRMI.RMIClient

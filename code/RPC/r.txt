@@ -1,0 +1,7 @@
+See r.txt inside each subfolder:
+- DateTimeRPCDatagram
+- DateTimeRPCServerSocket
+- FactEvenOddPallinRPC
+- Greet
+- RPCCalculatorDatagram
+- RPCCalculatorServerSocket

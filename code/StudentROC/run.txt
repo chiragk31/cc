@@ -1,0 +1,17 @@
+CREATE TABLE student (
+    id INT,
+    name VARCHAR(50),
+    age INT,
+    PRIMARY KEY (id)
+);
+
+INSERT INTO student (id, name, age)
+VALUES (1, 'Aditi', 21);
+
+SELECT * FROM student;
+
+
+Step 1 :- Create a table bill in pgAdmin. 
+Step2 :- Right Click On Your Project NameBuild Path  Configure Build Path
+Step 3:- LibrariesClasspathAdd Extrenal Jars
+Step 4:- Add postgresql jar file.

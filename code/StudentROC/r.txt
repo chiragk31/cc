@@ -1,0 +1,18 @@
+Connected files: Server <-> Client (via RMI port 9000 + PostgreSQL)
+Run via Eclipse:
+
+1. PostgreSQL (pgAdmin):
+   - Create/use database: library
+     (Uses user: postgres, password: password, port: 5432 in ImplExample.java)
+   - Run SQL:
+     CREATE TABLE student (
+         id INT PRIMARY KEY,
+         name VARCHAR(50),
+         age INT
+     );
+     INSERT INTO student (id, name, age) VALUES (1, 'Aditi', 21);
+
+2. Eclipse:
+   - Right-click Project -> Build Path -> Configure Build Path -> Libraries -> Classpath -> Add External JARs -> Add postgresql-*.jar
+   - Run Server.java (Run As -> Java Application) and keep it running.
+   - Run Client.java (Run As -> Java Application).

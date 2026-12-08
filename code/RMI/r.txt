@@ -1,0 +1,22 @@
+RMI programs (Java 8, CMD):
+
+General setup in a new Java 8 environment (if javac/rmiregistry are not in PATH):
+  set path=C:\Program Files\Java\jdk1.8.0_xxx\bin;%path%
+  (Replace xxx with your installed JDK 8 update number, e.g. jdk1.8.0_202)
+
+Always run from the root folder: c:\Users\Chirag\Desktop\CC\code
+
+1. Calculator / EquationSolver / GUICal (require rmiregistry):
+   - Terminal 1: compile, then run: rmiregistry
+   - Terminal 2: run Server
+   - Terminal 3: run Client
+
+2. TimeDateJDBCRMI (starts its own registry on port 2000; no rmiregistry needed):
+   - Terminal 1: compile, then run RMIServer
+   - Terminal 2: run RMIClient
+
+See r.txt inside each subfolder for exact commands:
+- Calculator
+- EquationSolver
+- GUICal
+- TimeDateJDBCRMI

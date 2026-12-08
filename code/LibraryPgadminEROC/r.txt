@@ -1,0 +1,23 @@
+Connected files: BookServer <-> BookClient (via RMI port 1900 + PostgreSQL)
+Run via Eclipse:
+
+1. PostgreSQL (pgAdmin):
+   - Create database: library
+     (Uses user: postgres, password: password, port: 5432 in BookImplementation.java)
+   - Run SQL:
+     CREATE TABLE Book (
+         Book_id INT PRIMARY KEY,
+         Book_name VARCHAR(100),
+         Book_author VARCHAR(100)
+     );
+     INSERT INTO Book VALUES
+     (1, 'Java Programming', 'Herbert Schildt'),
+     (2, 'Database Management System', 'Raghu Ramakrishnan'),
+     (3, 'Computer Networks', 'Andrew S. Tanenbaum'),
+     (4, 'Operating System', 'Galvin'),
+     (5, 'Artificial Intelligence', 'Aditi');
+
+2. Eclipse:
+   - Right-click Project -> Build Path -> Configure Build Path -> Libraries -> Classpath -> Add External JARs -> Add postgresql-*.jar
+   - Run BookServer.java (Run As -> Java Application) and keep it running.
+   - Run BookClient.java (Run As -> Java Application).

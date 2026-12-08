@@ -1,0 +1,8 @@
+Run via CMD:
+
+1. Open CMD in: c:\Users\Chirag\Desktop\CC\code
+   (If inside ElectionAlgo, run: cd ..)
+2. Compile:
+   javac ElectionAlgo\*.java
+3. Run:
+   java ElectionAlgo.ElectionAlgorithm

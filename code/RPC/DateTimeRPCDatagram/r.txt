@@ -1,0 +1,10 @@
+Connected files: RPCServertime <-> RPCClienttime (UDP ports 2222 / 1300)
+Run via CMD (2 terminals):
+
+1. Open 2 CMD windows in: c:\Users\Chirag\Desktop\CC\code\RPC\DateTimeRPCDatagram
+2. Terminal 1 - Compile and start Server:
+   javac *.java
+   java RPCServertime
+3. Terminal 2 - Run Client:
+   java RPCClienttime
+4. Type "date" or "time" (type "q" to stop server).

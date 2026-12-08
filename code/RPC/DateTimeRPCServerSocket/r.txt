@@ -1,0 +1,10 @@
+Connected files: DateTimeServer <-> DateTimeClient (TCP port 6000)
+Run via CMD (2 terminals):
+
+1. Open 2 CMD windows in: c:\Users\Chirag\Desktop\CC\code\RPC\DateTimeRPCServerSocket
+2. Terminal 1 - Compile and start Server:
+   javac *.java
+   java DateTimeServer
+3. Terminal 2 - Run Client:
+   java DateTimeClient
+4. Type "date", "time", or "exit".

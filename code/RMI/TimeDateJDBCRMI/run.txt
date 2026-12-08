@@ -1,0 +1,14 @@
+
+// To retrieve day, time and date function from server to client. This program
+// should display server day, time and date. (Use Concept of JDBC and RMI.
+open terminal in this dir
+
+set path=C:\Program Files\Java\jdk-21\bin
+
+javac alljavafiled
+
+start rmiregistry
+
+
+
+Run clientand server

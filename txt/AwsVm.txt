@@ -1,0 +1,65 @@
+1. Go to –− https://aws.amazon.com/console/
+2. Sign in using your AWS account credentials.
+3. In the Search bar, type EC2 and select EC2 Dashboard.
+
+Step 2: Launch Instance
+1. Click Launch Instance.
+2. Give your instance a name, e.g., MyFreeTierVM. 
+
+Step 3: Choose Operating System
+                          ● Under Application and OS Images (Amazon Machine Image), choose:
+                           ○Amazon Linux 2023 (Free tier eligible)
+(You can also choose Ubuntu if you prefer: Ubuntu Server 22.04 LTS)
+Step 4: Choose Instance Type
+                        Select the free-tier type:
+
+
+                        t3.micro (1 vCPU, 1 GiB memory) 
+
+Step 5: Key Pair (Login)
+● Create a new key pair:
+1. Click Create new key pair.
+2. Choose key type: RSA
+3. Download the .pem file and keep it safe (you’ll need it for SSH login later.
+
+Step 6: Configure Network Settings
+1. Under Network settings, click Edit:
+○ Enable Auto-assign public IP ⬛
+○ Allow SSH (port 22) from your IP.
+○ Optionally, add:
+■ HTTP (port 80) for web traffic.
+■ HTTPS (port 443) if you plan to host secure web apps.
+
+
+Step 7: Configure Storage (Disk Size)
+•	Under Storage (Volumes):
+•	Set Size = 8 GiB (Free Tier eligible)
+•	Volume type: gp3
+
+
+Step 8: Launch Instance
+● Review all settings.
+● Click Launch Instance 
+
+
+
+Step 9: Verify the VM
+1. Go to EC2 → Instances → Running Instances.
+2. You’ll see your instance listed.
+3. Check:
+•	Instance state →  Running
+•	Public IPv4 address → copy this (you’ll need it to connect) .
+
+
+Step 10: Connect to the VM (SSH)
+1. Open your terminal (on Windows, use PowerShell or Git Bash).
+2. Navigate to the folder where your .pem file is saved.
+Run this command: chmod 400 bvimit.pem
+3.Connect using:
+ssh -i your-key.pem ec2-user@<your-public-ip>
+ssh -i your-key.pem ec2-user@<15.207.223.250>
+
+4. (For Ubuntu image, use ubuntu@<public-ip> instead of ec2-user.) 
+
+
+key and <your-public-ip> get from aws

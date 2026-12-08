@@ -1,0 +1,55 @@
+Step2:- go to “My Account and click on AWS Management Console.
+
+Step 3:-create AWS account and fill the require detail.
+
+Step 5:-Sign in with root user
+
+step 6:- Open Amazon S3
+
+Step 7:- Click on Create Bucket 
+
+Step 8:- Enter Bucket Name
+
+Step 9:-Click on Create Bucket
+
+Step 10 :- Open the Created Bucket.
+ Click on Bucket Name (dscc-lab-demo). 
+
+
+Step 11:- Click on Upload
+
+Add files
+Select an image/file from your computer.
+The selected file will appear in the upload list. 
+
+Step 12:- Verify the Uploaded Object
+
+Step 13 :- Make the S3 Bucket Public.(imp) Open:
+S3 → Buckets → dscc-lab-demo → Permissions
+Click on Edit Button
+Give Public Acess and save
+
+
+Step 14:- Add Bucket Policy
+Scroll down to Bucket policy
+Click: Edit
+
+{
+"Version": "2012-10-17",
+"Statement": [
+{
+"Sid": "PublicReadGetObject",
+"Effect": "Allow",
+"Principal": "*",
+"Action": "s3:GetObject",
+"Resource": "arn:aws:s3:::bucketname/*"
+}
+]
+}
+
+edit bucketname to you bucket Name
+
+
+
+
+
